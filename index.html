@@ -19,6 +19,14 @@
 <meta name="copyright" content="© 2026 NINEONEONE MEDIA. All rights reserved.">
 <meta name="author" content="NINEONEONE MEDIA">
 <meta name="theme-color" content="#080B12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NINEONEONE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="NINEONEONE MEDIA">
 <meta property="og:title" content="NINEONEONE MEDIA">
 <meta property="og:description" content="Watch. Connect. Remember. Live broadcasting, English & Kwéyòl death announcements, news and entertainment.">
 <meta property="og:type" content="website">
@@ -32,6 +40,7 @@ html[data-theme=light]{--bg:#f4f5f8;--bg2:#fff;--card:#fff;--ink:#0b0f18;--mut:#
 html[data-contrast=high]{--mut:var(--ink);--line:var(--ink)}
 html[data-contrast=high] .card,html[data-contrast=high] button{border-width:2px}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{font-size:var(--fs);scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 h1,h2,h3,h4{font-family:var(--hd);line-height:1.1;margin:0}
@@ -84,6 +93,7 @@ header.top{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-fil
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px}
 .logo{display:flex;align-items:center;text-decoration:none}.logo svg{height:40px;width:auto}
 .hicons{display:flex;gap:6px;align-items:center}
+.inst.btn{min-height:42px;padding:0 12px}@media(max-width:440px){#simpleBtn{display:none}.logo svg{height:34px}}
 .ib{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:1.1rem}
 #ticker{background:var(--red);color:#fff;overflow:hidden;display:none}#ticker.on{display:flex}
 #ticker b{font-family:var(--hd);font-weight:900;padding:8px 14px;background:#b30018;white-space:nowrap;font-size:.85rem;letter-spacing:.06em}
@@ -92,7 +102,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 </style>
 <header class="top"><div class="wrap">
  <a class="logo" href="#home" aria-label="NINEONEONE MEDIA home"><svg viewBox="0 0 330 80"><g transform="translate(2,8)"><circle cx="30" cy="32" r="28" fill="none" stroke="#FF1635" stroke-width="4"/><path d="M22 18 L46 32 L22 46Z" fill="currentColor"/><path d="M64 10a32 32 0 0 1 0 44" stroke="#0066FF" stroke-width="4" fill="none" stroke-linecap="round"/></g><text x="84" y="42" fill="currentColor" font-family="Montserrat,Arial" font-weight="900" font-size="29">NINEONEONE</text><text x="86" y="68" fill="#D4AF37" font-family="Montserrat,Arial" font-weight="700" font-size="16" letter-spacing="9.5">MEDIA</text></svg></a>
- <div class="hicons"><button class="ib" id="searchBtn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button><button class="ib" id="simpleBtn" aria-label="Simple mode" title="Simple mode"><i class="fa-solid fa-universal-access"></i></button><a class="ib" href="#more" aria-label="Menu"><i class="fa-solid fa-bars"></i></a></div>
+ <div class="hicons"><button class="btn red sm inst" id="instHead" hidden><i class="fa-solid fa-download"></i>Install</button><button class="ib" id="searchBtn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button><button class="ib" id="simpleBtn" aria-label="Simple mode" title="Simple mode"><i class="fa-solid fa-universal-access"></i></button><a class="ib" href="#more" aria-label="Menu"><i class="fa-solid fa-bars"></i></a></div>
 </div><div id="ticker"><b>BREAKING</b><div class="tk" id="tickerTxt"></div></div></header>
 
 <main class="wrap">
@@ -122,6 +132,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
  <div id="simpleHome"></div>
  <div id="fullHome">
  <div class="hero" id="hero"></div>
+ <div class="instcard" id="instCard" hidden><img src="icons/icon-192.png" alt="" width="64" height="64"><div><b>Get the NINEONEONE MEDIA app</b><span>Free. Opens straight to live broadcasts, with no app store needed.</span></div><div class="row"><button class="btn red sm inst"><i class="fa-solid fa-download"></i>Install</button><button class="btn sm" id="instLater" aria-label="Not now">Not now</button></div></div>
  <nav class="quick" aria-label="Quick access">
   <a class="r" href="#live"><i class="fa-solid fa-tower-broadcast"></i>WATCH LIVE</a>
   <a class="b" href="#events"><i class="fa-regular fa-calendar"></i>UPCOMING EVENTS</a>
@@ -302,7 +313,7 @@ details.faq{border-bottom:1px solid var(--line);padding:14px 0}details.faq summa
 <section class="view" data-v="more">
  <h1 style="font-size:2rem">More</h1>
  <div class="mlist" style="margin-top:14px">
-  <a href="#replays"><i class="fa-solid fa-clapperboard"></i>Replays and video library</a><a href="#funerals"><i class="fa-solid fa-church"></i>Funeral livestreams</a><a href="#programmes"><i class="fa-solid fa-microphone-lines"></i>Programmes</a><a href="#news"><i class="fa-regular fa-newspaper"></i>News</a><a href="#submit"><i class="fa-solid fa-pen-to-square"></i>Submit a death announcement</a><a href="#book"><i class="fa-solid fa-video"></i>Book our services</a><a href="#connect"><i class="fa-solid fa-share-nodes"></i>Social media</a><a href="#contact"><i class="fa-solid fa-headset"></i>Contact and help</a>
+  <a href="#replays"><i class="fa-solid fa-clapperboard"></i>Replays and video library</a><a href="#funerals"><i class="fa-solid fa-church"></i>Funeral livestreams</a><a href="#programmes"><i class="fa-solid fa-microphone-lines"></i>Programmes</a><a href="#news"><i class="fa-regular fa-newspaper"></i>News</a><a href="#submit"><i class="fa-solid fa-pen-to-square"></i>Submit a death announcement</a><a href="#book"><i class="fa-solid fa-video"></i>Book our services</a><a href="#connect"><i class="fa-solid fa-share-nodes"></i>Social media</a><a href="#contact"><i class="fa-solid fa-headset"></i>Contact and help</a><button class="inst" id="instMore" hidden><i class="fa-solid fa-mobile-screen-button"></i>Install the app on this phone</button>
  </div>
  <div class="sec"><div class="hd"><h2>Display settings</h2></div><div class="mlist">
   <button id="setSimple"><i class="fa-solid fa-universal-access"></i><span>Simple mode: <b id="simpleState">Off</b></span></button>
@@ -327,6 +338,21 @@ details.faq{border-bottom:1px solid var(--line);padding:14px 0}details.faq summa
 <style>footer{border-top:1px solid var(--line);margin-top:30px;padding:28px 0 20px;background:var(--bg2)}footer .tag{font-family:var(--hd);font-weight:900;letter-spacing:.12em;color:var(--gold)}footer .soc2{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}footer .soc2 a{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:1.2rem;text-decoration:none}</style>
 <footer><div class="wrap"><div class="tag">WATCH. CONNECT. REMEMBER.</div><p class="mut" style="margin:6px 0">Live Broadcasting • English &amp; Kwéyòl Death Announcements • News • Entertainment • Professional Media Services</p><div class="soc2" id="footSoc"></div>
 <p class="copy">© <span class="yr">2026</span> NINEONEONE MEDIA. All rights reserved. All content, broadcasts, recordings, death announcement productions, programme names, logos, graphics and website design are the property of NINEONEONE MEDIA and may not be copied, downloaded, re-uploaded, rebroadcast or redistributed without written permission.</p></div></footer>
+
+<!-- ============ APP INSTALL / OFFLINE ============ -->
+<style>
+.instcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(120deg,#2a0610,#0b1430);border:1px solid rgba(255,22,53,.45);color:#fff}
+.instcard img{border-radius:14px}.instcard b{display:block;font-family:var(--hd);font-size:1.05rem}.instcard span{color:#c9d1e3;font-size:.9rem}.instcard .row{grid-column:1/-1}
+.instcard .btn:not(.red){background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.ist{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}.ist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;font-size:1.05rem;counter-increment:s}
+.ist li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--hd);font-weight:900}
+.ist .k{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);font-weight:700;white-space:nowrap}
+#netBar,#updBar{position:fixed;left:0;right:0;top:0;z-index:60;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;text-align:center;font-weight:600;display:none}
+#netBar{background:#3a2a00;color:#ffe08a}#updBar{background:var(--blue);color:#fff}#netBar.on,#updBar.on{display:block}
+#updBar button{margin-left:10px;background:#fff;color:#0b1430;border:0;border-radius:10px;min-height:36px;padding:0 14px;font-weight:700}
+</style>
+<div id="netBar" role="status">You're offline. Saved pages still work, but live video needs the internet.</div>
+<div id="updBar" role="status">A new version of the app is ready.<button id="updGo">Update now</button></div>
 
 <!-- ============ NAV, WHATSAPP, DIALOGS ============ -->
 <style>
@@ -673,6 +699,43 @@ function route(){let h=location.hash.slice(1)||'home';
  if(h!=='live'){const p=$('#mainPlayer');if(p.querySelector('iframe,video'))p.innerHTML='';document.body.classList.remove('watching')}}
 function showView(v){$$('section.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));const n={home:'home',live:'live',events:'events',memory:'memory'}[v]||'more';$$('nav.bot a').forEach(a=>a.classList.toggle('on',a.dataset.n===n));window.scrollTo(0,0)}
 addEventListener('hashchange',route);
+
+/* ---------- INSTALLABLE APP ---------- */
+const UA=navigator.userAgent;
+const isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/i.test(UA);
+const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|Snapchat|TikTok|musical_ly|Twitter|LinkedInApp/i.test(UA);
+const iosSafari=isIOS&&/Safari/.test(UA)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA/.test(UA);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let deferredPrompt=null;
+function showInstall(){const on=!standalone();$$('#instHead,#instMore').forEach(b=>b.hidden=!on);
+ const later=store.get('instLater',0);$('#instCard').hidden=!on||(Date.now()-later<7*864e5)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;showInstall()});
+addEventListener('appinstalled',()=>{deferredPrompt=null;showInstall();$('#instCard').hidden=true;toast('Installed! Find NINEONEONE MEDIA on your home screen.')});
+$('#instLater').onclick=()=>{store.set('instLater',Date.now());$('#instCard').hidden=true};
+const copyLink=`<button class="btn" id="cpApp"><i class="fa-regular fa-copy"></i>Copy website link</button>`;
+async function install(){
+ if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice.catch(()=>({}));deferredPrompt=null;if(r&&r.outcome==='accepted')toast('Installing NINEONEONE MEDIA…');return}
+ let h;
+ if(inApp)h=`<p style="margin:0">You're viewing this page inside another app, such as WhatsApp or Facebook. Apps can only be installed from your phone's main browser.</p><ol class="ist"><li><span>Tap the <span class="k"><i class="fa-solid fa-ellipsis"></i> menu</span> (top or bottom corner)</span></li><li><span>Choose <span class="k">Open in ${isIOS?'Safari':'Chrome'}</span> or <span class="k">Open in browser</span></span></li><li><span>Tap <span class="k">Install</span> again on our page</span></li></ol><p class="small" style="margin:0">If you don't see that option, copy the link and paste it into ${isIOS?'Safari':'Chrome'}.</p>${copyLink}`;
+ else if(isIOS)h=`<p style="margin:0">On iPhone and iPad, Apple adds apps to your home screen through the Share button. It takes 10 seconds.</p><ol class="ist"><li><span>Tap the <span class="k"><i class="fa-solid fa-arrow-up-from-bracket"></i> Share</span> button ${iosSafari?'at the bottom of Safari (at the top on iPad)':'in your browser\'s address bar or menu'}</span></li><li><span>Scroll down and tap <span class="k"><i class="fa-regular fa-square-plus"></i> Add to Home Screen</span></span></li><li><span>Tap <span class="k">Add</span> at the top right</span></li></ol><p class="small" style="margin:0">The NINEONEONE MEDIA icon appears on your home screen and opens full screen like any app.${iosSafari?'':' If you don\'t see Add to Home Screen, open this page in Safari.'}</p>`;
+ else if(isAndroid)h=`<p style="margin:0">Your browser didn't show the automatic installer, so install it from the menu:</p><ol class="ist"><li><span>Tap the <span class="k"><i class="fa-solid fa-ellipsis-vertical"></i> menu</span> at the top right of Chrome</span></li><li><span>Tap <span class="k">Install app</span> or <span class="k">Add to Home screen</span></span></li><li><span>Tap <span class="k">Install</span> to confirm</span></li></ol><p class="small" style="margin:0">Samsung Internet: tap <span class="k">☰</span> then <span class="k">Add page to</span> → <span class="k">Home screen</span>.</p>`;
+ else h=`<p style="margin:0">On a computer, click the <span class="k"><i class="fa-solid fa-download"></i> install</span> icon at the right of the address bar in Chrome or Edge. Or open the browser menu and choose <span class="k">Install NINEONEONE MEDIA</span>.</p><p class="small" style="margin:0">On your phone, open this website and tap Install.</p>${copyLink}`;
+ openDlg('Install NINEONEONE MEDIA',h);const cp=$('#cpApp');if(cp)cp.onclick=()=>navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>toast('Link copied'),()=>toast(location.href.split('#')[0]))}
+document.addEventListener('click',e=>{if(e.target.closest('.inst'))install()});
+showInstall();
+// offline / online
+const net=()=>$('#netBar').classList.toggle('on',!navigator.onLine);addEventListener('online',net);addEventListener('offline',net);net();
+// service worker (needs https)
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload()});
+ navigator.serviceWorker.register('sw.js').then(reg=>{
+  const ask=w=>{$('#updBar').classList.add('on');$('#updGo').onclick=()=>w.postMessage('skipWaiting')};
+  if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
+  reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})});
+  setInterval(()=>reg.update().catch(()=>{}),60*60*1000);
+ }).catch(()=>{});
+}
 
 /* ---------- START ---------- */
 $('#progList').innerHTML=PROGS.map(progCard).join('');

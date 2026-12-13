@@ -1,0 +1,41 @@
+NINEONEONE MEDIA — WEB APP: HOW TO PUT IT ONLINE
+Copyright © 2026 NINEONEONE MEDIA. All rights reserved.
+
+WHAT'S IN THIS FOLDER
+  index.html             The website and app
+  manifest.webmanifest   Tells phones the app's name, icon and colours
+  sw.js                  Makes the app installable and lets it open offline
+  .htaccess              Server settings (secure https, app updates)
+  icons/                 App icons for iPhone, Android and the browser tab
+
+UPLOAD (Namecheap hosting)
+  1. Log in to Namecheap and open cPanel, then File Manager.
+  2. Open the public_html folder.
+  3. In File Manager Settings, tick "Show Hidden Files" so you can see .htaccess.
+  4. Upload every file AND the icons folder, keeping the same names and layout.
+     (Easiest: upload the zip file into public_html, right-click it, choose Extract,
+     make sure the files sit directly in public_html and not in a subfolder,
+     then delete the zip.)
+  5. In cPanel, open "SSL/TLS Status" and make sure your domain has a certificate
+     (Namecheap's free AutoSSL). The app can only be installed over https://.
+
+TEST IT
+  Android (Chrome): open your website. The red "Install" button opens Android's
+    own install window. Tap Install and the icon appears on the home screen.
+  iPhone (Safari):  open your website and tap "Install". It shows the 3 steps:
+    Share button, then Add to Home Screen, then Add.
+  WhatsApp/Facebook links: these open inside the other app, where installing
+    isn't possible. The Install button tells people to open the page in
+    Chrome or Safari first.
+
+WHEN YOU CHANGE THE WEBSITE
+  1. Edit index.html (the CONFIG section) and upload it again.
+  2. Open sw.js and change   const VERSION = 'n1m-v1';   to 'n1m-v2' (then v3, v4…).
+  3. Upload sw.js again. Installed apps show "A new version is ready. Update now".
+
+LATER: GOOGLE PLAY STORE
+  This app is already set up the way Google requires for web apps on Google Play.
+  When you're ready, go to https://www.pwabuilder.com, enter your website address
+  and choose "Android" to generate the Play Store package. You'll need a Google
+  Play developer account (one-time US$25). PWABuilder gives you an
+  "assetlinks.json" file to upload to a folder called .well-known in public_html.
