@@ -22,15 +22,15 @@ UPLOAD (Namecheap hosting)
 TEST IT
   Android (Chrome): open your website. The red "Install" button opens Android's
     own install window. Tap Install and the icon appears on the home screen.
-  iPhone (Safari):  open your website and tap "Install". It shows the 3 steps:
-    Share button, then Add to Home Screen, then Add.
+  iPhone (Safari):  open your website and tap "Install". It shows the steps:
+    three dots (•••), Share, Add to Home Screen, Add.
   WhatsApp/Facebook links: these open inside the other app, where installing
     isn't possible. The Install button tells people to open the page in
     Chrome or Safari first.
 
 WHEN YOU CHANGE THE WEBSITE
   1. Edit index.html (the CONFIG section) and upload it again.
-  2. Open sw.js and change   const VERSION = 'n1m-v2';   to 'n1m-v3' (then v4, v5…).
+  2. Open sw.js and change   const VERSION = 'n1m-v3';   to 'n1m-v4' (then v5, v6…).
   3. Upload sw.js again. Installed apps show "A new version is ready. Update now".
 
 LATER: GOOGLE PLAY STORE
