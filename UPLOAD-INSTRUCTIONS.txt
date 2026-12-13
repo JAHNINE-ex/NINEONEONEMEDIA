@@ -30,7 +30,7 @@ TEST IT
 
 WHEN YOU CHANGE THE WEBSITE
   1. Edit index.html (the CONFIG section) and upload it again.
-  2. Open sw.js and change   const VERSION = 'n1m-v1';   to 'n1m-v2' (then v3, v4…).
+  2. Open sw.js and change   const VERSION = 'n1m-v2';   to 'n1m-v3' (then v4, v5…).
   3. Upload sw.js again. Installed apps show "A new version is ready. Update now".
 
 LATER: GOOGLE PLAY STORE

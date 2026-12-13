@@ -713,39 +713,15 @@ function showInstall(){const on=!standalone();$$('#instHead,#instMore').forEach(
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;showInstall()});
 addEventListener('appinstalled',()=>{deferredPrompt=null;showInstall();$('#instCard').hidden=true;toast('Installed! Find NINEONEONE MEDIA on your home screen.')});
 $('#instLater').onclick=()=>{store.set('instLater',Date.now());$('#instCard').hidden=true};
-// Open this page in the phone's main browser (from WhatsApp, Facebook, Instagram…)
-const pageUrl=()=>location.href.split('#')[0];
-function openInBrowser(){
- const u=new URL(pageUrl());
- if(isAndroid){
-  const path=u.host+u.pathname+u.search;
-  // Opens Chrome if it's installed; otherwise the phone's default browser.
-  location.href='intent://'+path+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u.href)+';end';
-  setTimeout(()=>{location.href='intent://'+path+'#Intent;scheme=https;action=android.intent.action.VIEW;end'},1500);
- }else if(isIOS){
-  // iOS 17 and newer open Safari from this link.
-  location.href='x-safari-'+u.href;
- }else window.open(u.href,'_blank');
-}
-const openBtn=`<button class="btn red" id="openBr"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open in ${isIOS?'Safari':'Chrome'}</button>`;
-if(inApp&&(isAndroid||isIOS)&&!standalone()){
- const bar=document.createElement('div');
- bar.id='inAppBar';
- bar.setAttribute('style','position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9999;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:#0b1430;border:1px solid rgba(255,22,53,.6);color:#fff;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.5)');
- bar.innerHTML=`<span style="flex:1">For the full app, open this page in ${isIOS?'Safari':'Chrome'}.</span><button id="inAppGo" style="background:#FF1635;color:#fff;border:0;border-radius:12px;padding:9px 12px;font-weight:700">Open</button><button id="inAppX" aria-label="Close" style="background:transparent;color:#fff;border:0;font-size:1.2rem;padding:4px 6px">×</button>`;
- document.body.appendChild(bar);
- $('#inAppGo').onclick=()=>{openInBrowser();if(isIOS)setTimeout(install,1200)};
- $('#inAppX').onclick=()=>bar.remove();
-}
 const copyLink=`<button class="btn" id="cpApp"><i class="fa-regular fa-copy"></i>Copy website link</button>`;
 async function install(){
  if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice.catch(()=>({}));deferredPrompt=null;if(r&&r.outcome==='accepted')toast('Installing NINEONEONE MEDIA…');return}
  let h;
- if(inApp)h=`<p style="margin:0">You're viewing this page inside another app, such as WhatsApp or Facebook. The website works here, but the app can only be installed from ${isIOS?'Safari':'Chrome'}. Tap the button to open it there.</p>${openBtn}<p class="small" style="margin:0">If the button doesn't work:</p><ol class="ist"><li><span>Tap the <span class="k"><i class="fa-solid fa-ellipsis"></i> menu</span> (top or bottom corner)</span></li><li><span>Choose <span class="k">Open in ${isIOS?'Safari':'Chrome'}</span> or <span class="k">Open in browser</span></span></li><li><span>Tap <span class="k">Install</span> again on our page</span></li></ol><p class="small" style="margin:0">If you don't see that option, copy the link and paste it into ${isIOS?'Safari':'Chrome'}.</p>${copyLink}`;
+ if(inApp)h=`<p style="margin:0">You're viewing this page inside another app, such as WhatsApp or Facebook. Apps can only be installed from your phone's main browser.</p><ol class="ist"><li><span>Tap the <span class="k"><i class="fa-solid fa-ellipsis"></i> menu</span> (top or bottom corner)</span></li><li><span>Choose <span class="k">Open in ${isIOS?'Safari':'Chrome'}</span> or <span class="k">Open in browser</span></span></li><li><span>Tap <span class="k">Install</span> again on our page</span></li></ol><p class="small" style="margin:0">If you don't see that option, copy the link and paste it into ${isIOS?'Safari':'Chrome'}.</p>${copyLink}`;
  else if(isIOS)h=`<p style="margin:0">On iPhone and iPad, Apple adds apps to your home screen through the Share button. It takes 10 seconds.</p><ol class="ist"><li><span>Tap the <span class="k"><i class="fa-solid fa-arrow-up-from-bracket"></i> Share</span> button ${iosSafari?'at the bottom of Safari (at the top on iPad)':'in your browser\'s address bar or menu'}</span></li><li><span>Scroll down and tap <span class="k"><i class="fa-regular fa-square-plus"></i> Add to Home Screen</span></span></li><li><span>Tap <span class="k">Add</span> at the top right</span></li></ol><p class="small" style="margin:0">The NINEONEONE MEDIA icon appears on your home screen and opens full screen like any app.${iosSafari?'':' If you don\'t see Add to Home Screen, open this page in Safari.'}</p>`;
  else if(isAndroid)h=`<p style="margin:0">Your browser didn't show the automatic installer, so install it from the menu:</p><ol class="ist"><li><span>Tap the <span class="k"><i class="fa-solid fa-ellipsis-vertical"></i> menu</span> at the top right of Chrome</span></li><li><span>Tap <span class="k">Install app</span> or <span class="k">Add to Home screen</span></span></li><li><span>Tap <span class="k">Install</span> to confirm</span></li></ol><p class="small" style="margin:0">Samsung Internet: tap <span class="k">☰</span> then <span class="k">Add page to</span> → <span class="k">Home screen</span>.</p>`;
  else h=`<p style="margin:0">On a computer, click the <span class="k"><i class="fa-solid fa-download"></i> install</span> icon at the right of the address bar in Chrome or Edge. Or open the browser menu and choose <span class="k">Install NINEONEONE MEDIA</span>.</p><p class="small" style="margin:0">On your phone, open this website and tap Install.</p>${copyLink}`;
- openDlg('Install NINEONEONE MEDIA',h);const ob=$('#openBr');if(ob)ob.onclick=openInBrowser;const cp=$('#cpApp');if(cp)cp.onclick=()=>navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>toast('Link copied'),()=>toast(location.href.split('#')[0]))}
+ openDlg('Install NINEONEONE MEDIA',h);const cp=$('#cpApp');if(cp)cp.onclick=()=>navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>toast('Link copied'),()=>toast(location.href.split('#')[0]))}
 document.addEventListener('click',e=>{if(e.target.closest('.inst'))install()});
 showInstall();
 // offline / online
