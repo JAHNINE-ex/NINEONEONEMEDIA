@@ -2,7 +2,7 @@
    Copyright © 2026 NINEONEONE MEDIA. All rights reserved.
    Each time you upload a changed index.html, raise VERSION by one (v2, v3, …)
    so installed apps pick up the update. */
-const VERSION = 'n1m-v1';
+const VERSION = 'n1m-v2';
 const SHELL = [
   './',
   './index.html',
